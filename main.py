@@ -38,7 +38,7 @@ def home():
 def get_destinations():
     destinations = Destination.query.all()
 
-    return jsonify([destination.to_dict()] for destination in destinations)
+    return jsonify([destination.to_dict()for destination in destinations])
 
 # www.travel.io/2 (single destination by id)
 @app.route("/destinations/<int:destination_id>", methods=["GET"])
@@ -50,7 +50,7 @@ def get_destination(destination_id):
         return jsonify({"error":"destination not found"}), 404 #error
 
 # Post request
-@app.route("/destinations", method = ["POST"])
+@app.route("/destinations", methods= ["POST"])
 def add_destination():
     data = request.get_json()
 
@@ -85,7 +85,7 @@ def update_destination(destination_id):
 
 # Delete the destination
 
-@app.route("/destination/<int:destination_id>", methods=["DELETE"])
+@app.route("/destinations/<int:destination_id>", methods=["DELETE"])
 def delete_destination(destination_id):
     destination = Destination.query.get(destination_id)
     if destination:
